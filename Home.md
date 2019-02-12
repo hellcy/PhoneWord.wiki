@@ -93,3 +93,5 @@ There are two possible lifecycle methods that will be called after OnPause:
 * When you add a Block to the application, it is registered with a special XML file called the Android Manifest. The Manifest keeps track of all Application Blocks in an application, as well as version requirements, permissions, and linked libraries – everything that the operating system needs to know for your application to run. The Android Manifest also works with Activities and Intents to control what actions are appropriate for a given Activity. These advanced features of the Android Manifest are covered in the Working with the Android Manifest guide.
 
 * In the single-screen version of the Phoneword application, only one Activity, one Intent, and the AndroidManifest.xml were used, alongside additional resources like icons. In the multi-screen version of Phoneword, an additional Activity was added; it was launched from the first Activity using an Intent. The next section explores how Intents help to create navigation in Android applications.
+
+* Activities are using intents to pass information, applications are using bundles with saved states to recover information.
