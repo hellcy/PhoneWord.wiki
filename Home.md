@@ -63,3 +63,23 @@ There are two possible lifecycle methods that will be called after OnPause:
 * There are no general guidelines for what kind of logic should be implemented in OnRestart. This is because OnStart is always invoked regardless of whether the Activity is being created or being restarted, so any resources required by the Activity should be initialized in OnStart, rather than OnRestart.
 
 * The next lifecycle method called after OnRestart will be OnStart.
+
+## Bundle State
+* The primary option for saving instance state is to use a key/value dictionary object known as a Bundle. Recall that when an Activity is created that the OnCreate method is passed a bundle as a parameter, this bundle can be used to restore the instance state. It is not recommended to use a bundle for more complex data that won't quickly or easily serialize to key/value pairs (such as bitmaps); rather, it should be used for simple values like strings.
+
+* An Activity provides methods to help with saving and retrieving the instance state in the Bundle:
+
+* OnSaveInstanceState – This is invoked by Android when the activity is being destroyed. Activities can implement this method if they need to persist any key/value state items. Save state before destroying.
+
+* OnRestoreInstanceState – This is called after the OnCreate method is finished, and provides another opportunity for an Activity to restore its state after initialization is complete. Save state after creating.
+
+## Bundle Limitations
+* Although OnSaveInstanceState makes it easy to save transient data, it has some limitations:
+
+* It is not called in all cases. For example, pressing Home or Back to exit an Activity will not result in OnSaveInstanceState being called.
+
+* The bundle passed into OnSaveInstanceState is not designed for large objects, such as images. In the case of large objects, saving the object from OnRetainNonConfigurationInstance is preferable, as discussed below.
+
+* Data saved by using the bundle is serialized, which can lead to delays.
+
+* Bundle state is useful for simple data that doesn't use much memory, whereas non-configuration instance data is useful for more complex data, or data that is expensive to retrieve, such as from a web service call or a complicated database query. Non-configuration instance data gets saved in an object as needed. The next section introduces OnRetainNonConfigurationInstance as a way of preserving more complex data types through configuration changes.
