@@ -83,3 +83,8 @@ There are two possible lifecycle methods that will be called after OnPause:
 * Data saved by using the bundle is serialized, which can lead to delays.
 
 * Bundle state is useful for simple data that doesn't use much memory, whereas non-configuration instance data is useful for more complex data, or data that is expensive to retrieve, such as from a web service call or a complicated database query. Non-configuration instance data gets saved in an object as needed. The next section introduces OnRetainNonConfigurationInstance as a way of preserving more complex data types through configuration changes.
+
+## Intents
+* Another fundamental concept in Android applications is the Intent. Android is designed around the principle of least privilege – applications have access only to the Blocks they require to work, and they have limited access to the Blocks that make up the operating system or other applications. Similarly, Blocks are loosely-coupled – they are designed to have little knowledge of and limited access to other Blocks (even blocks that are part of the same application).
+
+* To communicate, Application Blocks send asynchronous messages called Intents back and forth. Intents contain information about the receiving Block and sometimes some data. An Intent sent from one App component triggers something to happen in another App component, binding the two App components and allowing them to communicate. By sending Intents back and forth, you can get Blocks to coordinate complex actions such as launching the camera app to take and save, gathering location information, or navigating from one screen to the next.
